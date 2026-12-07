@@ -1,0 +1,21 @@
+
+services:
+  - type: web
+    name: civicconnect
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    plan: starter
+    disk:
+      name: civicconnect-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: CIVICCONNECT_DATABASE
+        value: /var/data/civicconnect.db
+      - key: CIVICCONNECT_SECRET
+        generateValue: true
+      - key: CIVICCONNECT_ADMIN
+        value: admin
+      - key: CIVICCONNECT_ADMIN_PASSWORD
+        sync: false

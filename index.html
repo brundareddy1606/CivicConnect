@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicConnect | Smart Community Issue Reporting</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= LOGIN PAGE ================= -->
+
+    <section id="loginPage" class="login-page">
+        <div class="login-container">
+
+            <div class="login-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-city"></i>
+                </div>
+
+                <h1>CivicConnect</h1>
+                <p>Building Better Communities Together</p>
+            </div>
+
+            <div class="login-card">
+                <h2>Welcome Back</h2>
+                <p class="muted">Sign in to continue</p>
+
+                <div class="login-tabs">
+                    <button class="login-tab active" data-role="user" type="button">
+                        User Login
+                    </button>
+
+                    <button class="login-tab" data-role="admin" type="button">
+                        Admin Login
+                    </button>
+                </div>
+
+                <form id="loginForm">
+
+                    <label id="usernameLabel">Your Name</label>
+
+                    <div class="input-wrapper">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" id="loginUsername" placeholder="Enter your name" required>
+                    </div>
+
+                    <div id="passwordGroup" class="hidden">
+                        <label>Admin Password</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" id="loginPassword" placeholder="Enter admin password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn full-width">
+                        Sign In <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <p id="loginMessage" class="form-message"></p>
+                </form>
+
+                <p class="login-footer">
+                    Smart Community Issue Reporting System
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= MAIN APPLICATION ================= -->
+
+    <div id="appPage" class="app-layout hidden">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-city"></i>
+                </div>
+
+                <div>
+                    <h2>CivicConnect</h2>
+                    <span>Community Portal</span>
+                </div>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div>
+                    <strong id="sidebarUsername">User</strong>
+                    <span id="sidebarRole">User Account</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <button class="nav-link active" data-page="overview">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Overview</span>
+                </button>
+
+                <button class="nav-link" data-page="complaints">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <span id="complaintsNavLabel">My Complaints</span>
+                </button>
+
+                <button class="nav-link" data-page="mapPage">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Issue Map</span>
+                </button>
+
+                <button class="nav-link admin-only" data-page="analytics">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+                </button>
+
+                <button class="nav-link admin-only" data-page="departments">
+                    <i class="fa-solid fa-building"></i>
+                    <span>Departments</span>
+                </button>
+
+                <p class="nav-heading">INFORMATION</p>
+
+                <button class="nav-link" data-page="about">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>About</span>
+                </button>
+
+                <button class="nav-link" data-page="contact">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Contact</span>
+                </button>
+
+                <button class="nav-link admin-only" data-page="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logoutButton" class="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button id="sidebarToggle" class="icon-btn" aria-label="Toggle sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2 id="pageTitle">Overview</h2>
+                        <p id="pageSubtitle">Welcome to CivicConnect</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+
+                    <button id="notificationButton" class="icon-btn notification-btn" aria-label="Notifications">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="topbar-profile">
+                        <div class="user-avatar small-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <span id="topbarUsername">User</span>
+                    </div>
+
+                </div>
+            </header>
+
+
+            <!-- ================= OVERVIEW ================= -->
+
+            <section id="overview" class="page-section active">
+
+                <div class="welcome-banner">
+                    <div>
+                        <span class="eyebrow">COMMUNITY MANAGEMENT</span>
+                        <h1 id="welcomeHeading">Welcome to CivicConnect!</h1>
+                        <p>Making your community safer, cleaner and better.</p>
+                    </div>
+
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <div>
+                            <span>Total Complaints</span>
+                            <h2 id="totalComplaints">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <div>
+                            <span>Open Complaints</span>
+                            <h2 id="openComplaints">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-spinner"></i>
+                        </div>
+                        <div>
+                            <span>In Progress</span>
+                            <h2 id="progressComplaints">0</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <span>Resolved</span>
+                            <h2 id="resolvedComplaints">0</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Complaints</h2>
+                        <p>Latest community reports</p>
+                    </div>
+
+                    <button class="outline-btn" data-page="complaints">
+                        View All
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentComplaintsBody">
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        No complaints available.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= COMPLAINTS ================= -->
+
+            <section id="complaints" class="page-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2 id="complaintPageHeading">My Complaints</h2>
+                        <p>View and track community complaints</p>
+                    </div>
+
+                    <button id="addComplaintButton" class="primary-btn user-only">
+                        <i class="fa-solid fa-plus"></i>
+                        Submit Complaint
+                    </button>
+
+                    <button id="exportButton" class="outline-btn admin-only">
+                        <i class="fa-solid fa-download"></i>
+                        Export CSV
+                    </button>
+                </div>
+
+
+                <div class="filter-bar">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="complaintSearch" placeholder="Search complaints...">
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="">All Statuses</option>
+                        <option value="Open">Open</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Roads">Roads</option>
+                        <option value="Water Supply">Water Supply</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Sanitation">Sanitation</option>
+                        <option value="Waste Management">Waste Management</option>
+                        <option value="Public Safety">Public Safety</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                </div>
+
+
+                <div class="content-card">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Complaint ID</th>
+                                    <th>Complaint</th>
+                                    <th>Reporter</th>
+                                    <th>Category</th>
+                                    <th>Priority</th>
+                                    <th>Department</th>
+                                    <th>Status</th>
+                                    <th>Date & Time</th>
+                                    <th class="admin-only">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="complaintsTableBody">
+                                <tr>
+                                    <td colspan="9" class="empty-state">
+                                        No complaints available.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ================= MAP ================= -->
+
+            <section id="mapPage" class="page-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Community Issue Map</h2>
+                        <p>Explore reported issues in your community</p>
+                    </div>
+                </div>
+
+                <div class="map-search-bar">
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <input type="text" id="mapSearchInput" placeholder="Search city, area or location">
+                    </div>
+
+                    <button id="mapSearchButton" class="primary-btn">
+                        Search
+                    </button>
+
+                    <button id="gpsButton" class="outline-btn">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        My Location
+                    </button>
+
+                </div>
+
+                <div class="map-legend">
+                    <span><i class="legend-dot red"></i> Open</span>
+                    <span><i class="legend-dot orange"></i> In Progress</span>
+                    <span><i class="legend-dot green"></i> Resolved</span>
+                </div>
+
+                <div id="mainMap" class="map-container"></div>
+
+                <p id="mapMessage" class="muted"></p>
+
+            </section>
+
+
+            <!-- ================= ANALYTICS ================= -->
+
+            <section id="analytics" class="page-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Analytics & Reports</h2>
+                        <p>Understand community complaint trends</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <div>
+                            <span>Resolution Rate</span>
+                            <h2 id="resolutionRate">0%</h2>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <span>Resolved Issues</span>
+                            <h2 id="analyticsResolved">0</h2>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="charts-grid">
+
+                    <div class="content-card chart-card">
+                        <h3>Complaints by Category</h3>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+
+                    <div class="content-card chart-card">
+                        <h3>Complaints by Status</h3>
+                        <canvas id="statusChart"></canvas>
+                    </div>
+
+                    <div class="content-card chart-card full-chart">
+                        <h3>Monthly Complaints</h3>
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+
+                    <div class="content-card chart-card full-chart">
+                        <h3>Department-wise Complaints</h3>
+                        <canvas id="departmentChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= DEPARTMENTS ================= -->
+
+            <section id="departments" class="page-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Departments</h2>
+                        <p>Community service departments</p>
+                    </div>
+                </div>
+
+                <div class="department-grid">
+
+                    <div class="department-card">
+                        <i class="fa-solid fa-road"></i>
+                        <h3>Roads and Infrastructure</h3>
+                        <p>Road maintenance and public infrastructure.</p>
+                    </div>
+
+                    <div class="department-card">
+                        <i class="fa-solid fa-droplet"></i>
+                        <h3>Water Supply</h3>
+                        <p>Water distribution and pipeline issues.</p>
+                    </div>
+
+                    <div class="department-card">
+                        <i class="fa-solid fa-bolt"></i>
+                        <h3>Electricity</h3>
+                        <p>Streetlights and electrical complaints.</p>
+                    </div>
+
+                    <div class="department-card">
+                        <i class="fa-solid fa-trash"></i>
+                        <h3>Waste Management</h3>
+                        <p>Garbage collection and disposal.</p>
+                    </div>
+
+                    <div class="department-card">
+                        <i class="fa-solid fa-broom"></i>
+                        <h3>Sanitation</h3>
+                        <p>Cleanliness and drainage management.</p>
+                    </div>
+
+                    <div class="department-card">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h3>Public Safety</h3>
+                        <p>Public safety and community concerns.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= SETTINGS ================= -->
+
+            <section id="settings" class="page-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Settings</h2>
+                        <p>Manage your account information</p>
+                    </div>
+                </div>
+
+                <div class="content-card settings-card">
+                    <h3>Admin Account</h3>
+
+                    <p>Username: <strong id="settingsUsername">admin</strong></p>
+
+                    <p>Account Type: <strong>Administrator</strong></p>
+
+                    <p class="muted">
+                        Admin credentials are configured on the Flask server.
+                        Change them through your local environment settings
+                        before any public deployment.
+                    </p>
+
+                    <button id="settingsLogoutButton" class="outline-btn">
+                        Logout
+                    </button>
+                </div>
+
+            </section>
+
+
+            <!-- ================= ABOUT ================= -->
+
+            <section id="about" class="page-section">
+
+                <div class="content-card about-card">
+
+                    <div class="about-icon">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+
+                    <h1>About CivicConnect</h1>
+
+                    <p>
+                        CivicConnect is a Smart Community Issue Reporting
+                        System designed to connect citizens and administrators.
+                    </p>
+
+                    <p>
+                        Citizens can report local problems, share locations
+                        and track complaint progress. Administrators can
+                        monitor complaints, assign departments and manage
+                        community issues efficiently.
+                    </p>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        To create cleaner, safer and better-connected
+                        communities through technology and transparency.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= CONTACT ================= -->
+
+            <section id="contact" class="page-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Contact Us</h2>
+                        <p>Send us your questions or suggestions</p>
+                    </div>
+                </div>
+
+                <div class="content-card contact-card">
+
+                    <form id="contactForm">
+
+                        <label>Your Name</label>
+                        <input type="text" id="contactName" required>
+
+                        <label>Email Address</label>
+                        <input type="email" id="contactEmail" required>
+
+                        <label>Message</label>
+                        <textarea id="contactMessage" rows="5" required></textarea>
+
+                        <button type="submit" class="primary-btn">
+                            Send Message
+                        </button>
+
+                        <p id="contactFeedback" class="form-message"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ================= COMPLAINT MODAL ================= -->
+
+    <div id="complaintModal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Submit a Complaint</h2>
+                    <p>Report a problem in your community</p>
+                </div>
+
+                <button id="closeModalButton" class="icon-btn" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+
+            <form id="complaintForm">
+
+                <label>Complaint Title</label>
+                <input type="text" id="issueTitle" maxlength="120" placeholder="Enter complaint title" required>
+
+                <label>Category</label>
+                <select id="issueCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Roads">Roads</option>
+                    <option value="Water Supply">Water Supply</option>
+                    <option value="Electricity">Electricity</option>
+                    <option value="Sanitation">Sanitation</option>
+                    <option value="Waste Management">Waste Management</option>
+                    <option value="Public Safety">Public Safety</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Priority</label>
+                <select id="issuePriority" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                </select>
+
+                <label>Search Location</label>
+
+                <div class="map-search-bar modal-search">
+                    <input type="text" id="locationSearchInput" placeholder="Enter your area or address">
+
+                    <button type="button" id="locationSearchButton" class="outline-btn">
+                        Find
+                    </button>
+                </div>
+
+                <div class="modal-location-actions">
+                    <button type="button" id="modalGpsButton" class="outline-btn">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        Use GPS
+                    </button>
+                </div>
+
+                <div id="locationMap" class="location-map"></div>
+
+                <p id="locationMessage" class="muted">
+                    Search for a location or move the map marker.
+                </p>
+
+                <button type="button" id="confirmLocationButton" class="outline-btn full-width">
+                    <i class="fa-solid fa-location-check"></i>
+                    Confirm Map Location
+                </button>
+
+                <label>Selected Location</label>
+                <input type="text" id="selectedLocation" placeholder="Confirm your map location" readonly required>
+
+                <label>Description</label>
+                <textarea id="issueDescription" rows="4" maxlength="3000" placeholder="Describe the issue..."
+                    required></textarea>
+
+                <button type="submit" class="primary-btn full-width">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Submit Complaint
+                </button>
+
+                <p id="complaintFeedback" class="form-message"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= NOTIFICATION MODAL ================= -->
+
+    <div id="notificationModal" class="modal hidden">
+
+        <div class="modal-content notification-modal-content">
+
+            <div class="modal-header">
+                <h2>Notifications</h2>
+
+                <button id="closeNotificationButton" class="icon-btn" aria-label="Close notifications">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="notificationList">
+                <p class="empty-state">No notifications available.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= TOAST ================= -->
+
+    <div id="toast" class="toast"></div>
+
+
+    <!-- ================= SCRIPTS ================= -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

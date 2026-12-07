@@ -1,0 +1,30 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local database
+civicconnect.db
+*.sqlite
+*.sqlite3
+
+# Uploaded and temporary files
+uploads/
+uploads_old/
+*.log
+
+# IDE and operating system
+.vscode/
+.DS_Store
+Thumbs.db
