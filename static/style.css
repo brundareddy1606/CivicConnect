@@ -101,9 +101,7 @@ p {
     color: var(--muted);
 }
 
-/* ==========================================================
-   LOGIN PAGE
-   ========================================================== */
+/* LOGIN PAGE */
 
 .login-page {
     position: relative;
@@ -293,9 +291,7 @@ p {
     margin-top: 22px;
 }
 
-/* ==========================================================
-   MAIN APPLICATION LAYOUT
-   ========================================================== */
+/* MAIN APPLICATION */
 
 .app-layout {
     display: flex;
@@ -490,9 +486,7 @@ p {
     display: none;
 }
 
-/* ==========================================================
-   MAIN CONTENT AND TOPBAR
-   ========================================================== */
+/* MAIN CONTENT AND TOPBAR */
 
 .main-content {
     flex: 1;
@@ -624,9 +618,7 @@ p {
     font-size: 12px;
 }
 
-/* ==========================================================
-   PAGE NAVIGATION
-   ========================================================== */
+/* PAGE NAVIGATION */
 
 .page {
     display: none;
@@ -650,9 +642,7 @@ p {
     }
 }
 
-/* ==========================================================
-   WELCOME BANNER
-   ========================================================== */
+/* WELCOME BANNER */
 
 .welcome-banner {
     display: flex;
@@ -698,9 +688,7 @@ p {
     font-size: 43px;
 }
 
-/* ==========================================================
-   BUTTONS
-   ========================================================== */
+/* BUTTONS */
 
 .primary-button,
 .secondary-button,
@@ -768,9 +756,7 @@ p {
     margin-bottom: 20px;
 }
 
-/* ==========================================================
-   STATISTICS
-   ========================================================== */
+/* STATISTICS */
 
 .stats-grid {
     display: grid;
@@ -849,9 +835,7 @@ p {
     overflow-wrap: anywhere;
 }
 
-/* ==========================================================
-   CONTENT CARDS
-   ========================================================== */
+/* CONTENT CARDS */
 
 .content-card {
     min-width: 0;
@@ -885,9 +869,7 @@ p {
     font-size: 20px;
 }
 
-/* ==========================================================
-   TRACKING FORM
-   ========================================================== */
+/* TRACKING */
 
 .tracking-form {
     display: flex;
@@ -903,9 +885,7 @@ p {
     margin-top: 13px;
 }
 
-/* ==========================================================
-   TABLES
-   ========================================================== */
+/* TABLES */
 
 .table-responsive {
     width: 100%;
@@ -951,9 +931,7 @@ p {
     background: #f8faff;
 }
 
-/* ==========================================================
-   STATUS AND PRIORITY
-   ========================================================== */
+/* STATUS AND PRIORITY */
 
 .status,
 .badge,
@@ -997,9 +975,7 @@ p {
     background: #fdeaea;
 }
 
-/* ==========================================================
-   FILTERS AND PAGE ACTIONS
-   ========================================================== */
+/* FILTERS AND PAGE ACTIONS */
 
 .page-actions {
     display: flex;
@@ -1037,9 +1013,7 @@ p {
     font-size: 11px;
 }
 
-/* ==========================================================
-   MAPS
-   ========================================================== */
+/* MAPS */
 
 #mainMap,
 #fullMap,
@@ -1124,6 +1098,15 @@ p {
     min-width: 120px;
 }
 
+.location-search-row button,
+.location-action-row button {
+    flex-shrink: 0;
+}
+
+.location-search-row input:focus {
+    border-color: var(--primary);
+}
+
 .map-instruction,
 .form-helper {
     color: var(--muted);
@@ -1140,9 +1123,81 @@ p {
     line-height: 1.5;
 }
 
-/* ==========================================================
-   ANALYTICS
-   ========================================================== */
+/* LOCATION AUTOCOMPLETE */
+
+.location-search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.location-suggestions {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 1200;
+    display: none;
+    max-height: 230px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(20, 33, 61, .14);
+}
+
+.location-suggestions.active,
+.location-suggestions.show {
+    display: block;
+}
+
+.location-suggestion,
+.location-suggestions button {
+    display: block;
+    width: 100%;
+    padding: 11px 13px;
+    border: 0;
+    border-bottom: 1px solid #edf0f5;
+    background: white;
+    color: var(--text);
+    text-align: left;
+    font-size: 11px;
+}
+
+.location-suggestion:hover,
+.location-suggestions button:hover {
+    background: #edf3ff;
+    color: var(--primary);
+}
+
+.location-suggestion:last-child,
+.location-suggestions button:last-child {
+    border-bottom: 0;
+}
+
+.location-suggestion small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.location-confirmation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background: #e7f6ee;
+    color: var(--success);
+    font-size: 11px;
+}
+
+.location-confirmation.error {
+    background: #fff0f0;
+    color: var(--danger);
+}
+
+/* ANALYTICS */
 
 .charts-grid {
     display: grid;
@@ -1164,9 +1219,7 @@ p {
     max-width: 100%;
 }
 
-/* ==========================================================
-   DEPARTMENTS
-   ========================================================== */
+/* DEPARTMENTS */
 
 .department-grid {
     display: grid;
@@ -1208,9 +1261,7 @@ p {
     font-size: 10px;
 }
 
-/* ==========================================================
-   ABOUT PAGE
-   ========================================================== */
+/* ABOUT */
 
 .about-card {
     padding: 0;
@@ -1291,9 +1342,7 @@ p {
     font-size: 10px;
 }
 
-/* ==========================================================
-   CONTACT
-   ========================================================== */
+/* CONTACT */
 
 .contact-card {
     max-width: 680px;
@@ -1328,9 +1377,7 @@ p {
     min-height: 120px;
 }
 
-/* ==========================================================
-   SETTINGS
-   ========================================================== */
+/* SETTINGS */
 
 .settings-card {
     max-width: 750px;
@@ -1393,9 +1440,7 @@ p {
     max-width: 150px;
 }
 
-/* ==========================================================
-   FORMS
-   ========================================================== */
+/* FORMS */
 
 .form-group {
     display: flex;
@@ -1475,19 +1520,31 @@ textarea::placeholder {
     display: none;
 }
 
+.form-message.error {
+    color: var(--danger);
+}
+
+.form-message.success {
+    color: var(--success);
+}
+
 .form-helper {
     display: inline-block;
 }
 
-/* ==========================================================
-   CAMERA AND PHOTO PREVIEW
-   ========================================================== */
+/* CAMERA AND PHOTO PREVIEW */
 
 .camera-upload-box {
     padding: 14px;
     border: 1px dashed #cbd6e7;
     border-radius: 9px;
     background: #f9fbff;
+    transition: border-color .2s, background .2s;
+}
+
+.camera-upload-box:hover {
+    border-color: var(--primary);
+    background: #f3f7ff;
 }
 
 .camera-upload-box input[type="file"] {
@@ -1522,9 +1579,11 @@ textarea::placeholder {
     border: 1px solid var(--border);
 }
 
-/* ==========================================================
-   VOICE INPUT
-   ========================================================== */
+.photo-preview button {
+    margin-top: 5px;
+}
+
+/* VOICE INPUT */
 
 #voiceInputButton {
     display: inline-flex;
@@ -1539,11 +1598,27 @@ textarea::placeholder {
     background: #fff0f0;
     color: var(--danger);
     border-color: #ffd1d1;
+    animation: voicePulse 1.2s infinite;
 }
 
-/* ==========================================================
-   MODALS
-   ========================================================== */
+@keyframes voicePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(217, 75, 75, .15);
+    }
+
+    50% {
+        box-shadow: 0 0 0 6px rgba(217, 75, 75, 0);
+    }
+}
+
+.voice-language-note {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* MODALS */
 
 .modal {
     position: fixed;
@@ -1617,9 +1692,7 @@ textarea::placeholder {
     border-top: 1px solid var(--border);
 }
 
-/* ==========================================================
-   TIMELINE
-   ========================================================== */
+/* TIMELINE */
 
 .timeline-content {
     padding: 10px 0;
@@ -1655,9 +1728,7 @@ textarea::placeholder {
     font-size: 10px;
 }
 
-/* ==========================================================
-   NOTIFICATIONS
-   ========================================================== */
+/* NOTIFICATIONS */
 
 .notification-toolbar {
     display: flex;
@@ -1694,9 +1765,7 @@ textarea::placeholder {
     background: #f2f6ff;
 }
 
-/* ==========================================================
-   CHATBOT
-   ========================================================== */
+/* CHATBOT */
 
 .chatbot-toggle {
     position: fixed;
@@ -1814,9 +1883,7 @@ textarea::placeholder {
     color: white;
 }
 
-/* ==========================================================
-   TOAST
-   ========================================================== */
+/* TOAST */
 
 .toast {
     position: fixed;
@@ -1850,9 +1917,7 @@ textarea::placeholder {
     color: var(--success);
 }
 
-/* ==========================================================
-   EMPTY STATES AND FOOTER
-   ========================================================== */
+/* EMPTY STATES AND FOOTER */
 
 .empty-state,
 .no-data {
@@ -1883,9 +1948,7 @@ textarea::placeholder {
     color: var(--muted);
 }
 
-/* ==========================================================
-   ADMIN-ONLY ELEMENTS
-   ========================================================== */
+/* ADMIN-ONLY ELEMENTS */
 
 .admin-only {
     display: none;
@@ -1899,9 +1962,7 @@ body.admin-mode .nav-link.admin-only {
     display: flex;
 }
 
-/* ==========================================================
-   RESPONSIVE — TABLETS
-   ========================================================== */
+/* TABLETS */
 
 @media (max-width: 1100px) {
     :root {
@@ -1925,9 +1986,7 @@ body.admin-mode .nav-link.admin-only {
     }
 }
 
-/* ==========================================================
-   RESPONSIVE — MOBILE
-   ========================================================== */
+/* MOBILE */
 
 @media (max-width: 768px) {
     .sidebar {
@@ -2055,11 +2114,22 @@ body.admin-mode .nav-link.admin-only {
         max-height: 94vh;
         padding: 18px;
     }
+
+    .location-search-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .location-search-row .location-search-wrapper {
+        grid-column: 1 / -1;
+    }
+
+    .location-search-row button {
+        width: 100%;
+    }
 }
 
-/* ==========================================================
-   RESPONSIVE — SMALL PHONES
-   ========================================================== */
+/* SMALL PHONES */
 
 @media (max-width: 480px) {
     body {
@@ -2204,9 +2274,7 @@ body.admin-mode .nav-link.admin-only {
     }
 }
 
-/* ==========================================================
-   ACCESSIBILITY
-   ========================================================== */
+/* ACCESSIBILITY */
 
 button:focus-visible,
 a:focus-visible,

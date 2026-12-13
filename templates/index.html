@@ -2,22 +2,20 @@
 <html lang="en">
 
 <head>
-    <title>CivicConnect – Smart Community Issue Reporting System</title>
-
-    <meta name="description"
-        content="CivicConnect helps citizens report community issues, track complaints, and connect with administrators for better community management.">
-
-    <meta name="robots" content="index, follow">
-
-    <link rel="canonical" href="https://civicconnect-tcyh.onrender.com/">
     <meta charset="UTF-8">
-    <meta name="google-site-verification" content="4FmBiXHWzmLVVn55D6G_U8sNq4l_zBPV5DUxx4-QOko" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CivicConnect | Smart Community Issue Reporting</title>
+    <title>CivicConnect | Smart Community Issue Reporting System</title>
 
-    <meta name="description" content="CivicConnect helps citizens report, track and resolve community issues.">
+    <meta name="description"
+        content="CivicConnect helps citizens report, track and resolve community issues through an accessible digital community platform.">
+
+    <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#14213d">
+
+    <link rel="canonical" href="https://civicconnect-tcyh.onrender.com/">
+
+    <meta name="google-site-verification" content="4FmBiXHWzmLVVn55D6G_U8sNq4l_zBPV5DUxx4-QOko">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,13 +59,17 @@
                 </div>
 
                 <div class="login-role-selector">
+
                     <button type="button" class="role-button active" data-role="citizen">
-                        <i class="fa-solid fa-user"></i> Citizen
+                        <i class="fa-solid fa-user"></i>
+                        Citizen
                     </button>
 
                     <button type="button" class="role-button" data-role="admin">
-                        <i class="fa-solid fa-user-shield"></i> Administrator
+                        <i class="fa-solid fa-user-shield"></i>
+                        Administrator
                     </button>
+
                 </div>
 
                 <form id="loginForm">
@@ -77,19 +79,23 @@
 
                         <div class="input-icon">
                             <i class="fa-solid fa-user"></i>
+
                             <input type="text" id="loginUsername" placeholder="Enter your username" required
                                 autocomplete="username">
                         </div>
                     </div>
 
                     <div class="form-group hidden" id="passwordGroup">
+
                         <label for="loginPassword">Admin Password</label>
 
                         <div class="input-icon">
                             <i class="fa-solid fa-lock"></i>
+
                             <input type="password" id="loginPassword" placeholder="Enter admin password"
                                 autocomplete="current-password">
                         </div>
+
                     </div>
 
                     <button type="submit" class="primary-button login-submit">
@@ -103,29 +109,11 @@
 
                 <div class="login-note">
                     <i class="fa-solid fa-circle-info"></i>
+
                     <span>
                         Citizens can sign in using a username.
                         Administrator access requires a password.
                     </span>
-                </div>
-
-            </div>
-
-            <div class="public-statistics">
-
-                <div class="public-stat">
-                    <strong id="publicTotal">0</strong>
-                    <span>Total Reports</span>
-                </div>
-
-                <div class="public-stat">
-                    <strong id="publicResolved">0</strong>
-                    <span>Resolved</span>
-                </div>
-
-                <div class="public-stat">
-                    <strong id="publicPending">0</strong>
-                    <span>Pending</span>
                 </div>
 
             </div>
@@ -135,14 +123,13 @@
             </div>
 
         </div>
+
     </section>
 
 
     <!-- MAIN APPLICATION -->
 
     <div class="app-layout hidden" id="appPage">
-
-        <!-- MOBILE SIDEBAR OVERLAY -->
 
         <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -153,6 +140,7 @@
             <div class="sidebar-header">
 
                 <div class="sidebar-brand">
+
                     <div class="brand-icon">
                         <i class="fa-solid fa-city"></i>
                     </div>
@@ -161,6 +149,7 @@
                         <h2>CivicConnect</h2>
                         <span>Community Portal</span>
                     </div>
+
                 </div>
 
                 <button type="button" class="icon-button sidebar-close" id="sidebarClose" aria-label="Close menu">
@@ -234,6 +223,7 @@
 
                 <div class="sidebar-help">
                     <i class="fa-solid fa-headset"></i>
+
                     <div>
                         <strong>Need assistance?</strong>
                         <p>Use the CivicConnect assistant.</p>
@@ -275,28 +265,34 @@
 
                     <div class="global-search">
                         <i class="fa-solid fa-magnifying-glass"></i>
+
                         <input type="search" id="globalSearch" placeholder="Search complaints...">
                     </div>
 
-                    <select id="languageSelect" class="language-select" aria-label="Select language">
+                    <select id="languageSelect" class="language-select" aria-label="Select application language">
+
                         <option value="en">English</option>
                         <option value="te">తెలుగు</option>
                         <option value="hi">हिन्दी</option>
                         <option value="kn">ಕನ್ನಡ</option>
                         <option value="ta">தமிழ்</option>
                         <option value="ml">മലയാളം</option>
+
                     </select>
 
                     <button type="button" class="icon-button notification-button" id="notificationButton"
                         aria-label="Notifications">
+
                         <i class="fa-solid fa-bell"></i>
                         <span class="notification-dot hidden"></span>
+
                     </button>
 
                     <div class="topbar-user">
                         <div class="user-avatar small-avatar">
                             <i class="fa-solid fa-user"></i>
                         </div>
+
                         <span id="topbarUsername">User</span>
                     </div>
 
@@ -305,15 +301,22 @@
             </header>
 
 
-            <!-- DASHBOARD PAGE -->
+            <!-- DASHBOARD -->
 
             <section class="page active" id="overview">
 
                 <div class="welcome-banner">
 
                     <div>
-                        <span class="welcome-label">CIVICCONNECT COMMUNITY PORTAL</span>
-                        <h2>Welcome, <span id="welcomeUsername">Citizen</span>!</h2>
+                        <span class="welcome-label">
+                            CIVICCONNECT COMMUNITY PORTAL
+                        </span>
+
+                        <h2>
+                            Welcome,
+                            <span id="welcomeUsername">Citizen</span>!
+                        </h2>
+
                         <p>
                             Together, we can make our neighbourhood cleaner,
                             safer and better.
@@ -356,7 +359,7 @@
                 </div>
 
 
-                <!-- STATISTICS -->
+                <!-- DASHBOARD STATISTICS -->
 
                 <div class="stats-grid">
 
@@ -364,6 +367,7 @@
                         <div class="stat-icon blue">
                             <i class="fa-solid fa-file-lines"></i>
                         </div>
+
                         <div>
                             <span>Total Complaints</span>
                             <h2 id="totalIssues">0</h2>
@@ -374,6 +378,7 @@
                         <div class="stat-icon orange">
                             <i class="fa-solid fa-clock"></i>
                         </div>
+
                         <div>
                             <span>Open Complaints</span>
                             <h2 id="openIssues">0</h2>
@@ -384,6 +389,7 @@
                         <div class="stat-icon purple">
                             <i class="fa-solid fa-spinner"></i>
                         </div>
+
                         <div>
                             <span>In Progress</span>
                             <h2 id="progressIssues">0</h2>
@@ -394,6 +400,7 @@
                         <div class="stat-icon green">
                             <i class="fa-solid fa-circle-check"></i>
                         </div>
+
                         <div>
                             <span>Resolved</span>
                             <h2 id="resolvedIssues">0</h2>
@@ -408,11 +415,14 @@
                 <div class="content-card">
 
                     <div class="card-heading">
+
                         <div>
                             <h3>Track Your Complaint</h3>
                             <p>Enter your complaint tracking ID.</p>
                         </div>
+
                         <i class="fa-solid fa-location-crosshairs"></i>
+
                     </div>
 
                     <form class="tracking-form" id="trackingForm">
@@ -436,6 +446,7 @@
                 <div class="content-card">
 
                     <div class="card-heading">
+
                         <div>
                             <h3>Recent Complaints</h3>
                             <p>Recently submitted community issues.</p>
@@ -444,6 +455,7 @@
                         <button type="button" class="text-button" data-open-page="complaints">
                             View All
                         </button>
+
                     </div>
 
                     <div class="table-responsive">
@@ -504,6 +516,7 @@
             <section class="page" id="complaints">
 
                 <div class="page-actions">
+
                     <div>
                         <h2>Community Complaints</h2>
                         <p>View and manage submitted issues.</p>
@@ -513,12 +526,14 @@
                         <i class="fa-solid fa-plus"></i>
                         New Complaint
                     </button>
+
                 </div>
 
                 <div class="filter-bar">
 
                     <div class="filter-search">
                         <i class="fa-solid fa-magnifying-glass"></i>
+
                         <input type="search" id="complaintSearch" placeholder="Search complaints...">
                     </div>
 
@@ -577,7 +592,7 @@
             </section>
 
 
-            <!-- COMMUNITY MAP PAGE -->
+            <!-- COMMUNITY MAP -->
 
             <section class="page" id="mapPage">
 
@@ -594,6 +609,7 @@
 
                         <div class="filter-search">
                             <i class="fa-solid fa-magnifying-glass"></i>
+
                             <input type="search" id="mapSearchInput" placeholder="Search a location...">
                         </div>
 
@@ -623,7 +639,7 @@
             </section>
 
 
-            <!-- ANALYTICS PAGE -->
+            <!-- ANALYTICS -->
 
             <section class="page admin-only" id="analytics">
 
@@ -677,7 +693,7 @@
             </section>
 
 
-            <!-- DEPARTMENTS PAGE -->
+            <!-- DEPARTMENTS -->
 
             <section class="page" id="departments">
 
@@ -743,7 +759,7 @@
             </section>
 
 
-            <!-- ABOUT PAGE -->
+            <!-- ABOUT -->
 
             <section class="page" id="about">
 
@@ -756,7 +772,6 @@
                         </div>
 
                         <h2>About CivicConnect</h2>
-
                         <p>Smart Community Issue Reporting System</p>
 
                     </div>
@@ -776,9 +791,9 @@
 
                         <p>
                             Citizens can submit complaints, select locations,
-                            track progress and receive updates. Administrators
-                            can review complaints, assign departments, update
-                            statuses and monitor community reports.
+                            attach photos, track progress and receive updates.
+                            Administrators can review complaints, assign
+                            departments, update statuses and monitor reports.
                         </p>
 
                         <h3>How It Works</h3>
@@ -818,7 +833,7 @@
             </section>
 
 
-            <!-- CONTACT PAGE -->
+            <!-- CONTACT -->
 
             <section class="page" id="contact">
 
@@ -831,7 +846,6 @@
                         </div>
 
                         <h3>Contact CivicConnect</h3>
-
                         <p>Send a message to the administration team.</p>
 
                     </div>
@@ -872,7 +886,7 @@
             </section>
 
 
-            <!-- SETTINGS PAGE -->
+            <!-- SETTINGS -->
 
             <section class="page" id="settings">
 
@@ -904,12 +918,14 @@
                         </div>
 
                         <select id="settingsLanguageSelect" class="language-select">
+
                             <option value="en">English</option>
                             <option value="te">తెలుగు</option>
                             <option value="hi">हिन्दी</option>
                             <option value="kn">ಕನ್ನಡ</option>
                             <option value="ta">தமிழ்</option>
                             <option value="ml">മലയാളം</option>
+
                         </select>
 
                     </div>
@@ -966,17 +982,21 @@
 
             </div>
 
-            <form id="complaintForm">
+            <form id="complaintForm" enctype="multipart/form-data">
 
                 <div class="form-group">
+
                     <label for="issueTitle">Complaint Title</label>
+
                     <input type="text" id="issueTitle" name="title" placeholder="Example: Road damage near main street"
                         maxlength="150" required>
+
                 </div>
 
                 <div class="form-grid">
 
                     <div class="form-group">
+
                         <label for="issueCategory">Category</label>
 
                         <select id="issueCategory" name="category" required>
@@ -989,9 +1009,11 @@
                             <option value="Public Safety">Public Safety</option>
                             <option value="Other">Other</option>
                         </select>
+
                     </div>
 
                     <div class="form-group">
+
                         <label for="issuePriority">Priority</label>
 
                         <select id="issuePriority" name="priority" required>
@@ -1000,45 +1022,60 @@
                             <option value="High">High</option>
                             <option value="Urgent">Urgent</option>
                         </select>
+
                     </div>
 
                 </div>
 
                 <div class="form-group">
+
                     <label for="issueDescription">Description</label>
 
                     <textarea id="issueDescription" name="description" placeholder="Describe the issue clearly..."
                         required></textarea>
 
                     <div class="location-action-row">
+
                         <button type="button" class="secondary-button" id="voiceInputButton">
                             <i class="fa-solid fa-microphone"></i>
                             Voice Input
                         </button>
 
                         <span id="voiceMessage" class="form-helper"></span>
+
                     </div>
+
                 </div>
 
 
-                <!-- CAMERA INPUT -->
+                <!-- CAMERA / PHOTO UPLOAD -->
 
                 <div class="form-group">
 
-                    <label>Attach a Photo</label>
+                    <label for="beforePhoto">
+                        Attach Issue Photo (Optional)
+                    </label>
 
                     <div class="camera-upload-box">
 
-                        <input type="file" id="beforePhoto" name="before_photo" accept="image/*" capture="environment">
+                        <input type="file" id="beforePhoto" name="before_photo" accept="image/jpeg,image/png,image/webp"
+                            capture="environment">
 
                         <p>
-                            You can take a photo using your phone camera
-                            or choose an existing image.
+                            Take a photo of the community issue using your
+                            phone camera or choose an existing image.
                         </p>
 
-                        <small>Accepted formats: JPG, JPEG, PNG and WEBP.</small>
+                        <small>
+                            Supported formats: JPG, JPEG, PNG and WEBP.
+                        </small>
 
                         <div id="beforePhotoPreview" class="photo-preview"></div>
+
+                        <button type="button" id="removeBeforePhoto" class="secondary-button">
+                            <i class="fa-solid fa-trash"></i>
+                            Remove Photo
+                        </button>
 
                     </div>
 
@@ -1053,13 +1090,18 @@
 
                     <div class="location-search-row">
 
-                        <input type="search" id="locationSearchInput" placeholder="Search area, street or landmark">
+                        <input type="search" id="locationSearchInput" placeholder="Search area, street or landmark"
+                            autocomplete="off">
 
                         <button type="button" class="primary-button" id="locationSearchButton">
                             <i class="fa-solid fa-magnifying-glass"></i>
                             Search
                         </button>
 
+                    </div>
+
+                    <div id="locationSuggestions" class="location-suggestions" role="listbox"
+                        aria-label="Location suggestions">
                     </div>
 
                     <div class="location-action-row">
@@ -1086,6 +1128,22 @@
                         <i class="fa-solid fa-check"></i>
                         Confirm Map Location
                     </button>
+
+                </div>
+
+
+                <!-- COMPLAINT REVIEW -->
+
+                <div id="complaintReview" class="complaint-review hidden">
+
+                    <h3>Review Your Complaint</h3>
+
+                    <p>
+                        Please check your complaint details and selected
+                        location before submitting.
+                    </p>
+
+                    <div id="complaintReviewDetails"></div>
 
                 </div>
 
@@ -1119,6 +1177,7 @@
         <div class="modal-content">
 
             <div class="modal-header">
+
                 <div>
                     <h2 id="timelineTitle">Complaint Timeline</h2>
                     <p>Updates and activity history.</p>
@@ -1127,6 +1186,7 @@
                 <button type="button" class="icon-button" id="closeTimelineButton" aria-label="Close">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
+
             </div>
 
             <div id="timelineContent" class="timeline-content"></div>
@@ -1143,6 +1203,7 @@
         <div class="modal-content">
 
             <div class="modal-header">
+
                 <div>
                     <h2>Complaint Feedback</h2>
                     <p>Share your experience with the resolution.</p>
@@ -1151,6 +1212,7 @@
                 <button type="button" class="icon-button" id="closeFeedbackButton" aria-label="Close">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
+
             </div>
 
             <form id="feedbackForm">
@@ -1158,6 +1220,7 @@
                 <input type="hidden" id="feedbackIssueId">
 
                 <div class="form-group">
+
                     <label for="feedbackRating">Rating</label>
 
                     <select id="feedbackRating" required>
@@ -1168,12 +1231,15 @@
                         <option value="2">2 - Needs Improvement</option>
                         <option value="1">1 - Poor</option>
                     </select>
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="feedbackComment">Comments</label>
 
                     <textarea id="feedbackComment" placeholder="Write your feedback..."></textarea>
+
                 </div>
 
                 <p id="feedbackMessage" class="form-message"></p>
@@ -1233,12 +1299,14 @@
     </div>
 
 
-    <!-- CHATBOT - ONLY ONE INSTANCE -->
+    <!-- CHATBOT -->
 
     <button type="button" id="helpBotToggle" class="chatbot-toggle" aria-label="Open CivicConnect assistant"
         aria-expanded="false">
+
         <i class="fa-solid fa-comments"></i>
         <span>Help</span>
+
     </button>
 
     <section id="helpBotPanel" class="chatbot-panel" aria-hidden="true">
@@ -1285,8 +1353,10 @@
     <!-- TOAST MESSAGE -->
 
     <div class="toast" id="toast">
+
         <i class="fa-solid fa-circle-check"></i>
         <span id="toastMessage">Success</span>
+
     </div>
 
 

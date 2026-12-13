@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://civicconnect-tcyh.onrender.com/sitemap.xml
