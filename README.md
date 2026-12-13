@@ -1,141 +1,179 @@
-CivicConnect — A Smart Community Issue Reporting System
+# CivicConnect — Smart Community Issue Reporting System
 
-1. Project Overview
+**A web-based platform for reporting, tracking, and managing community issues.**
 
-CivicConnect is a web-based community issue reporting system designed to connect citizens with local authorities. It provides a simple and efficient platform for reporting, monitoring, and managing common community problems.
+## About the Project
 
-Citizens can report issues such as damaged roads, garbage accumulation, water leakage, drainage problems, and streetlight failures. Administrators can review complaints, update their status, and manage reported issues through an administrative dashboard.
+CivicConnect is a smart community issue reporting system designed to connect citizens with administrators and help improve the management of local community problems.
 
-2. Problem Statement
+Citizens can report issues, track complaint progress, and view updates. Administrators can manage complaints, update their status, and monitor overall community reports through a centralized dashboard.
 
-In many communities, citizens face difficulties reporting public issues and tracking whether their complaints have been addressed. Traditional complaint systems often lack transparency, proper tracking, and centralized management.
+## Objectives
 
-CivicConnect aims to solve these problems through a centralized digital platform that improves communication between citizens and administrators.
+- Make community issue reporting simple and accessible.
+- Improve communication between citizens and administrators.
+- Provide transparent complaint tracking.
+- Help administrators manage and resolve reported issues.
+- Support data-driven community management.
 
-3. Objectives
+## Features
 
-- Provide an easy platform for reporting community issues.
-- Enable location-based complaint reporting.
-- Allow citizens to track complaint status.
-- Help administrators manage and resolve complaints.
-- Improve transparency and communication.
-- Maintain digital records of reported issues.
+### Citizen Module
+- Easy citizen login.
+- Submit community complaints.
+- Select complaint categories and priorities.
+- Add location details.
+- Track complaint status.
+- View complaint history.
+- Receive complaint updates.
+- Submit feedback.
 
-4. Technologies Used
+### Administrator Module
+- Administrator login.
+- View all submitted complaints.
+- Manage and delete complaints.
+- Update complaint status.
+- Search and filter complaints.
+- Monitor complaint statistics.
+- View department-wise reports.
+- Export complaint data as CSV.
 
-Technology| Purpose
-HTML5| Website structure
-CSS3| Styling and responsive design
-JavaScript| Interactive functionality
-Python (Flask)| Backend development
-SQLite| Database management
-Leaflet.js| Interactive maps
-OpenStreetMap| Map data
-Nominatim| Location search
+### Additional Features
+- Interactive map integration.
+- Current location support.
+- Complaint tracking timeline.
+- Duplicate complaint detection.
+- Complaint escalation and reopening.
+- Dashboard analytics.
+- Notification system.
+- Responsive interface for mobile and desktop.
+- Sitemap and robots.txt support.
 
-5. Main Features
+## Technologies Used
 
-User Module
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web framework |
+| HTML5 | Web page structure |
+| CSS3 | Website styling |
+| JavaScript | Frontend functionality |
+| SQLite | Database |
+| Leaflet | Interactive maps |
+| OpenStreetMap | Map data |
+| Nominatim | Location search and geocoding |
+| Gunicorn | Production server |
+| Render | Cloud deployment |
+| Git & GitHub | Version control |
 
-- User login
-- Submit community complaints
-- Select complaint category and priority
-- Search and select complaint location
-- Use current location (GPS)
-- View submitted complaints
-- Track complaint status
-- View complaint history
+## Project Structure
 
-Admin Module
-
-- Secure administrator login
-- Dashboard with complaint statistics
-- View all reported complaints
-- Update complaint status
-- Delete complaints
-- Search and filter complaints
-- Manage reported community issues
-
-Map and Dashboard
-
-- Interactive map integration
-- Location-based complaint markers
-- Complaint status visualization
-- Dashboard statistics
-- Analytics and reports
-
-6. Project Structure
-
+```text
 CivicConnect/
 │
 ├── app.py
+├── database_upgrade.py
 ├── requirements.txt
 ├── README.md
-├── civicconnect.db
+├── render.yaml
+├── .gitignore
 │
 ├── templates/
-│   ├── index.html
-│   └── other HTML pages
+│   └── index.html
 │
 └── static/
     ├── style.css
-    └── script.js
+    ├── script.js
+    └── language.js
+```
 
-7. Installation and Setup
+## Installation and Setup
 
-Step 1: Install Python
+### 1. Clone the Repository
 
-Download and install Python from:
-https://www.python.org/
+```bash
+git clone https://github.com/brundareddy1606/CivicConnect.git
+```
 
-Step 2: Open the project
+### 2. Open the Project Folder
 
-Open the CivicConnect folder in Visual Studio Code.
+```bash
+cd CivicConnect
+```
 
-Step 3: Install dependencies
+### 3. Create a Virtual Environment
 
-Open the VS Code terminal and execute:
+```bash
+python -m venv venv
+```
 
-pip install flask requests
+### 4. Activate the Virtual Environment
 
-Alternatively, install dependencies using:
+Windows:
 
+```bash
+venv\Scripts\activate
+```
+
+### 5. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-Step 4: Run the application
+### 6. Run the Application
 
+```bash
 python app.py
+```
 
-Step 5: Open the website
+### 7. Open in Browser
 
-Open Google Chrome and visit:
-
+```text
 http://127.0.0.1:5000
+```
 
-8. Expected Outcome
+## Deployment
 
-CivicConnect provides a centralized platform where citizens can report community problems and administrators can monitor and manage complaints efficiently.
+CivicConnect is deployed using Render.
 
-The system helps improve complaint tracking, transparency, and community participation.
+**Live Website:**  
+https://civicconnect-tcyh.onrender.com
 
-9. Future Enhancements
+**GitHub Repository:**  
+https://github.com/brundareddy1606/CivicConnect
 
-- Email and SMS notifications
-- AI-based duplicate complaint detection
-- Advanced analytics
-- Department-wise complaint assignment
-- Mobile application integration
+## Database
 
-10. Conclusion
+The application uses SQLite to store complaint information and related records.
 
-CivicConnect is designed to make community issue reporting easier, faster, and more transparent. By combining web technologies, database management, and interactive maps, the system provides an effective digital solution for community problem management.
+The database supports:
+- Complaint records
+- Complaint history
+- Feedback
+- Contact messages
+- Complaint drafts
+- Notifications
 
----
+## Future Enhancements
 
-Project Name: CivicConnect — A Smart Community Issue Reporting System
+- Improved real-time notifications.
+- More advanced complaint analytics.
+- Enhanced location-based reporting.
+- Additional language support.
+- Further improvements to accessibility and usability.
 
-Project Type: Web-Based Community Project
+## Project Contributors
 
-Backend: Python Flask
+This project is developed collaboratively.
 
-Database: SQLite
+1. Brunda VS
+2. Bindushree Y
+3. Bhanupriya S
+4. Likitha BM
+
+## Conclusion
+
+CivicConnect aims to make community issue reporting more organized, transparent, and accessible through a centralized digital platform.
+
+**Making communities better through technology.**
