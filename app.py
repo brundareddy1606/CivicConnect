@@ -410,7 +410,6 @@ def init_db():
         )
     """)
 
-    # Add new columns safely to databases created by older app versions.
     issue_columns = {
         "complaint_id": "TEXT",
         "priority": "TEXT DEFAULT 'Medium'",
@@ -448,7 +447,6 @@ def init_db():
     for column, definition in feedback_columns.items():
         add_column(connection, "feedback", column, definition)
 
-    # Backfill existing records without deleting data.
     rows = connection.execute(
         "SELECT * FROM issues"
     ).fetchall()
@@ -1012,10 +1010,7 @@ def escalate_issue(issue_id):
         f"Escalated to level {level}: {note}", current_username()
     )
 
-    if is_admin():
-        recipient = issue["reporter_name"]
-    else:
-        recipient = issue["reporter_name"]
+    recipient = issue["reporter_name"]
 
     create_notification(
         connection, recipient, "Complaint escalated",
@@ -1826,6 +1821,37 @@ def chatbot():
         reply = "I can help with submitting and tracking complaints, duplicate reports, escalation, reopening, departments and feedback. Please tell me which topic you need help with."
 
     return jsonify({"success": True, "reply": reply})
+
+
+# ==========================================================
+# GOOGLE SEARCH CONSOLE — SITEMAP AND ROBOTS
+# ==========================================================
+
+@app.route("/sitemap.xml")
+def sitemap():
+    base_url = request.url_root.rstrip("/")
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>{base_url}/</loc>
+    </url>
+</urlset>"""
+    response = make_response(xml)
+    response.headers["Content-Type"] = "application/xml; charset=utf-8"
+    return response
+
+
+@app.route("/robots.txt")
+def robots():
+    base_url = request.url_root.rstrip("/")
+    content = f"""User-agent: *
+Allow: /
+
+Sitemap: {base_url}/sitemap.xml
+"""
+    response = make_response(content)
+    response.headers["Content-Type"] = "text/plain; charset=utf-8"
+    return response
 
 
 # ==========================================================
