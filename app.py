@@ -1843,6 +1843,7 @@ def sitemap():
 
 @app.route("/robots.txt")
 def robots():
+    if __name__ == "__main__":
     base_url = request.url_root.rstrip("/")
     content = f"""User-agent: *
 Allow: /
